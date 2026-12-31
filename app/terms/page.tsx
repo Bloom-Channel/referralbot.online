@@ -1,6 +1,7 @@
 export const metadata = {
   title: "Terms of Service",
-  description: "The terms for using Referralbot.online.",
+  description: "The rules for posting and using referral links on Referralbot.online, including affiliation and liability notices.",
+  alternates: { canonical: "/terms" },
 };
 
 export default function TermsPage() {

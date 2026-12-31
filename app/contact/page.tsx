@@ -1,6 +1,7 @@
 export const metadata = {
   title: "Contact",
-  description: "Get in touch with Referralbot.online.",
+  description: "Report a wrong referral link, flag a bug or suggest a missing program. Contact Referralbot.online on X.",
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {

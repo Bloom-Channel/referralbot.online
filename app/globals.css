@@ -1335,3 +1335,26 @@ button:disabled { opacity: 0.5; cursor: default; }
 
 .comment-form { margin-top: 0.6rem; }
 .comment-form input { font-size: 0.88rem; }
+.dashboard-title { font-size: 1.5rem; margin: 0 0 0.25rem; }
+.dashboard-intro { color: var(--text-dim); font-size: 0.9rem; margin: 0 0 1.25rem; max-width: 62ch; }
+
+.breadcrumbs,
+.related-platforms {
+  max-width: 1360px;
+  padding: 0 1.5rem;
+}
+.breadcrumbs { display: flex; flex-wrap: wrap; gap: 0.45rem; padding-top: 1rem; font-size: 0.8rem; color: var(--text-dim); }
+.breadcrumbs a { color: var(--text-dim); }
+.related-platforms { margin-top: 2rem; }
+.related-platforms ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.related-platforms a {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 0.85rem;
+  text-decoration: none;
+}

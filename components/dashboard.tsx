@@ -6,42 +6,40 @@ import { createClient } from "@/lib/supabase-browser";
 import ReferralStatsPanel from "./referral-stats-panel";
 import RecentActivity from "./recent-activity";
 import PlatformBadge from "./platform-badge";
+import { CATEGORY_LABELS } from "@/lib/categories";
 
-const CATEGORY_LABELS: Record<string, string> = {
-  crypto: "Crypto Exchanges",
-  shopping: "Shopping",
-  hosting: "Web Hosting & Business Software",
-  web3: "Privacy Browsers & Web3 Infrastructure",
-  other: "More",
-};
+function countLinks(links: any[]) {
+  const counts = new Map<number, number>();
+  links.forEach((l) => counts.set(l.platform_id, (counts.get(l.platform_id) ?? 0) + 1));
+  return counts;
+}
 
-export default function Dashboard() {
+function groupByCategory(platforms: any[]) {
+  const grouped = new Map<string, any[]>();
+  platforms.forEach((p) => grouped.set(p.category, [...(grouped.get(p.category) ?? []), p]));
+  return grouped;
+}
+
+export default function Dashboard({
+  initialPlatforms,
+  initialLinks,
+}: {
+  initialPlatforms: any[];
+  initialLinks: any[];
+}) {
   const supabase = createClient();
-  const [grouped, setGrouped] = useState<Map<string, any[]>>(new Map());
-  const [counts, setCounts] = useState<Map<number, number>>(new Map());
-  const [loading, setLoading] = useState(true);
+  const [grouped, setGrouped] = useState(() => groupByCategory(initialPlatforms));
+  const [counts, setCounts] = useState(() => countLinks(initialLinks));
 
   useEffect(() => {
     (async () => {
       const { data: platforms } = await supabase.from("platforms").select("*").order("sort_order");
       const { data: links } = await supabase.from("referral_links").select("platform_id");
 
-      const countMap = new Map<number, number>();
-      (links ?? []).forEach((l) => countMap.set(l.platform_id, (countMap.get(l.platform_id) ?? 0) + 1));
-      setCounts(countMap);
-
-      const g = new Map<string, any[]>();
-      (platforms ?? []).forEach((p) => {
-        const arr = g.get(p.category) ?? [];
-        arr.push(p);
-        g.set(p.category, arr);
-      });
-      setGrouped(g);
-      setLoading(false);
+      if (platforms) setGrouped(groupByCategory(platforms));
+      if (links) setCounts(countLinks(links));
     })();
   }, []);
-
-  if (loading) return <main><p>Loading…</p></main>;
 
   const allPlatforms = [...grouped.values()].flat();
   const trending = [...allPlatforms]
@@ -55,6 +53,11 @@ export default function Dashboard() {
       </div>
 
       <div className="dashboard-col-main">
+        <h1 className="dashboard-title">Referral links and codes</h1>
+        <p className="dashboard-intro">
+          Community-shared referral links for crypto exchanges, shopping apps, web hosting and privacy
+          tools. Pick a platform to copy a link or add your own.
+        </p>
         <section>
           <h2>Trending</h2>
           <div className="trending-row">

@@ -28,7 +28,6 @@ export const metadata = {
   robots: { index: true, follow: true },
   openGraph: {
     type: "website",
-    url: SITE_URL,
     siteName: "Referralbot.online",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,

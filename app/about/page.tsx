@@ -1,6 +1,7 @@
 export const metadata = {
   title: "About Us",
-  description: "The story behind Referralbot.online — a home for real, sourced referral links.",
+  description: "Why Referralbot.online exists: a community list of referral links with values taken from each program's own terms.",
+  alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {
@@ -18,7 +19,7 @@ export default function AboutPage() {
           worth building properly and sharing.
         </p>
         <p>
-          Referralbot.online is that list, opened up: a place to post and find referral links across crypto
+          <a href="/">Referralbot.online</a> is that list, opened up: a place to post and find referral links across crypto
           exchanges, shopping apps, web hosting, and privacy tools — with dollar values sourced
           from each program's actual terms, not invented ones. If a program doesn't have an honest
           flat figure to quote, we say so instead of guessing.

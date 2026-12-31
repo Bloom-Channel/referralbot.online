@@ -1,6 +1,7 @@
 export const metadata = {
   title: "Privacy Policy",
-  description: "How Referralbot.online collects, stores, and uses data.",
+  description: "What Referralbot.online collects, how it is stored, how cookies and advertising work, and the choices you have.",
+  alternates: { canonical: "/privacy" },
 };
 
 export default function PrivacyPage() {
