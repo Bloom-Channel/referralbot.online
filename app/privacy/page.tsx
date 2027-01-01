@@ -49,7 +49,7 @@ export default function PrivacyPage() {
         <h2>Cookies and advertising</h2>
         <p>
           We use local storage (not traditional cookies) to remember your identity and theme
-          preference. If this site displays ads through Google AdSense, Google and its partners may
+          preference. If this site displays ads through Google AdSense or Adsterra, Google and its partners may
           use cookies to serve ads based on your visits to this and other sites. You can opt out of
           personalized advertising by visiting{" "}
           <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">
